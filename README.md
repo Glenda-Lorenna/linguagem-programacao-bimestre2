@@ -135,6 +135,10 @@ A homologacao final deve confirmar, no minimo:
 Responsaveis sugeridos para aprovacao: secretaria academica, professor
 orientador e equipe desenvolvedora.
 
+## Interface
+
+![Interface do sistema](sistemaacademicocompleto/interface.png)
+
 ## Arquivos adicionados
 
 - `app.py`: rotas da aplicacao Flask.
@@ -148,5 +152,6 @@ orientador e equipe desenvolvedora.
   [`questões.txt`](questões.txt).
 - [`respostaquestões2.txt`](respostaquestões2.txt): respostas do arquivo
   [`questões2.txt`](questões2.txt).
+- `interface.png`: imagem da interface do sistema.
 - `templates/`: telas HTML.
 - `static/styles.css`: estilo visual da interface.
