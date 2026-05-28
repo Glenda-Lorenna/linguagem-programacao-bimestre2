@@ -1,0 +1,89 @@
+TESTES MANUAIS DO SISTEMA ACADEMICO
+
+Execute a aplicacao com:
+
+python app.py
+
+Acesse:
+
+http://127.0.0.1:5000
+
+1. Cadastro de aluno valido
+- Acesse Alunos.
+- Preencha nome, CPF, matricula e curso.
+- Clique em Cadastrar aluno.
+- Resultado esperado: mensagem de sucesso e aluno listado na tabela.
+
+2. Cadastro de aluno incompleto
+- Envie o formulario sem um ou mais campos obrigatorios.
+- Resultado esperado: mensagem de alerta informando os campos obrigatorios.
+
+3. Cadastro duplicado de aluno
+- Cadastre outro aluno com o mesmo CPF ou a mesma matricula.
+- Resultado esperado: mensagem de alerta sobre CPF ou matricula ja existente.
+
+4. Pesquisa de aluno por nome
+- Pesquise pelo nome completo, por parte do nome e usando letras maiusculas ou minusculas.
+- Resultado esperado: os alunos correspondentes aparecem na listagem.
+
+5. Edicao de aluno
+- Clique em Editar em um aluno existente.
+- Altere um campo e salve.
+- Resultado esperado: mensagem de sucesso e dados atualizados na listagem.
+
+6. Cadastro e edicao de professor
+- Cadastre um professor com nome, CPF, registro e area.
+- Tente repetir CPF ou registro.
+- Edite um professor existente.
+- Resultado esperado: cadastro/edicao validos salvam; duplicidade gera alerta.
+
+7. Cadastro e edicao de disciplina
+- Cadastre disciplina com nome, codigo, carga horaria maior que zero e professor opcional.
+- Tente repetir codigo.
+- Tente informar carga horaria vazia, zero, negativa ou texto.
+- Resultado esperado: dados validos salvam; codigo duplicado e carga invalida geram alerta.
+
+8. Matricula valida
+- Acesse Matriculas.
+- Selecione aluno e disciplina.
+- Clique em Matricular.
+- Resultado esperado: mensagem de sucesso e matricula exibida na tabela.
+
+9. Matricula duplicada
+- Tente matricular o mesmo aluno na mesma disciplina novamente.
+- Resultado esperado: mensagem informando que o aluno ja esta matriculado.
+
+10. Remocao logica de matricula
+- Clique em Remover em uma matricula.
+- Resultado esperado: a matricula sai da interface, mas continua no banco com ativo = 0 e removido_em preenchido.
+
+11. Reativacao de matricula removida
+- Depois de remover uma matricula, matricule novamente o mesmo aluno na mesma disciplina.
+- Resultado esperado: a matricula antiga e reativada, sem criar duplicidade.
+
+12. Relatorio JSON
+- No painel inicial, clique em Relatorio JSON.
+- Resultado esperado: download com alunos, professores, disciplinas, matriculas e status.
+
+13. Relatorio PDF
+- No painel inicial, clique em Relatorio PDF.
+- Resultado esperado: download com os dados principais para conferencia academica.
+
+14. SQLite local
+- Execute a aplicacao sem MySQL disponivel.
+- Resultado esperado: sistema inicia usando sistema_academico.sqlite3 e mostra o banco em uso no painel.
+
+15. MySQL novo
+- Execute mysql -u root -p < schema.sql em um ambiente MySQL novo.
+- Configure as variaveis MYSQL_* se necessario.
+- Resultado esperado: banco, tabelas e dados iniciais criados corretamente.
+
+16. Configuracao fora do desenvolvimento
+- Defina FLASK_SECRET_KEY com uma chave segura.
+- Mantenha FLASK_DEBUG vazio ou falso.
+- Use MYSQL_REQUIRED=1 quando o uso de MySQL for obrigatorio.
+- Resultado esperado: aplicacao roda sem modo debug e sem depender do SQLite.
+
+17. Homologacao final
+- Revise todos os itens acima com a secretaria, professores e equipe do projeto.
+- Resultado esperado: liberar o sistema somente se cadastro, pesquisa, edicao, matricula, remocao, relatorios e instalacao estiverem aprovados.

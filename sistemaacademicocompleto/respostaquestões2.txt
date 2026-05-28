@@ -1,0 +1,153 @@
+1. O que e uma classe e quais classes foram criadas neste projeto?
+
+Uma classe e um modelo usado para criar objetos, definindo seus atributos e
+comportamentos.
+
+Neste projeto foram criadas as classes Pessoa, Aluno, Professor, Disciplina e
+SistemaAcademico.
+
+Pessoa representa uma pessoa generica. Aluno e Professor herdam de Pessoa e
+guardam dados especificos de alunos e professores. Disciplina representa uma
+materia, com professor e alunos matriculados. SistemaAcademico organiza os
+cadastros, pesquisas, matriculas, edicoes e relatorios.
+
+
+2. O que e um objeto e quais objetos sao instanciados na funcao main de Sistema_academico.py?
+
+Um objeto e uma instancia de uma classe, ou seja, algo criado a partir do
+modelo definido por essa classe.
+
+Na funcao main de Sistema_academico.py sao instanciados os objetos sistema,
+professor, aluno_1, aluno_2 e disciplina.
+
+O objeto sistema vem da classe SistemaAcademico. O professor vem da classe
+Professor. aluno_1 e aluno_2 vem da classe Aluno. A disciplina vem da classe
+Disciplina.
+
+
+3. Qual e a responsabilidade da classe Pessoa dentro do projeto?
+
+A classe Pessoa representa uma pessoa generica do sistema acadêmico. Sua
+responsabilidade é guardar os dados comuns, como nome e CPF, e servir como
+classe base para Aluno e Professor.
+
+
+4. Por que Aluno e Professor herdam da classe Pessoa?
+
+Aluno e Professor herdam da classe Pessoa porque os dois representam pessoas
+no sistema academico e possuem dados em comum, como nome e CPF. Isso evita
+repeticao de codigo e deixa cada classe com seus atributos especificos.
+
+
+5. Quais atributos a classe Aluno recebe diretamente da classe Pessoa?
+
+A classe Aluno recebe diretamente da classe Pessoa os atributos nome e CPF,
+que sao definidos no construtor da classe Pessoa.
+
+
+6. Quais atributos sao especificos da classe Aluno?
+
+Os atributos especificos da classe Aluno sao matricula, curso, disciplinas e
+ativo. Eles guardam a identificacao academica, o curso, as disciplinas
+matriculadas e a situacao do aluno no sistema.
+
+
+7. Quais atributos sao especificos da classe Professor?
+
+Os atributos especificos da classe Professor sao registro, area e disciplinas.
+Eles guardam a identificacao do professor, sua area de atuacao e as
+disciplinas que ele leciona.
+
+
+8. Qual e a responsabilidade da classe Disciplina no sistema?
+
+A classe Disciplina representa uma materia do sistema academico. Ela guarda
+dados como nome, codigo e carga horaria, alem de controlar o professor
+responsavel e os alunos matriculados.
+
+
+9. Como o metodo super() e utilizado nos construtores de Aluno e Professor?
+
+Nos construtores de Aluno e Professor, o metodo super() chama o construtor da
+classe Pessoa para inicializar os atributos comuns nome e CPF. Depois disso,
+cada classe inicializa seus proprios atributos especificos.
+
+
+10. O que o metodo __init__ faz em cada classe do projeto?
+
+O metodo __init__ e o construtor da classe. Ele e executado quando um objeto e
+criado e serve para inicializar os atributos iniciais de cada classe, como
+nome, CPF, matricula, registro, disciplina, professor e listas usadas no
+sistema.
+
+
+11. O que o metodo __str__ permite fazer ao imprimir objetos como Aluno, Professor e Disciplina?
+
+O metodo __str__ permite definir como o objeto sera exibido em forma de texto.
+Assim, ao imprimir um Aluno, Professor ou Disciplina, aparecem informacoes
+organizadas e faceis de entender, em vez da representacao padrao do objeto.
+
+
+12. Como acontece a associacao entre um aluno e uma disciplina?
+
+A associacao acontece quando o aluno e matriculado em uma disciplina. No codigo,
+o metodo matricular_aluno adiciona o aluno na lista de alunos da disciplina e
+tambem adiciona a disciplina na lista de disciplinas do aluno.
+
+
+13. Como acontece a associacao entre um professor e uma disciplina?
+
+A associacao acontece quando uma disciplina recebe um professor. No codigo, o
+metodo definir_professor guarda o professor dentro da disciplina e tambem
+adiciona essa disciplina na lista de disciplinas do professor.
+
+
+14. Por que a classe Disciplina possui uma lista de alunos?
+
+A classe Disciplina possui uma lista de alunos para representar a associacao
+entre uma disciplina e varios objetos Aluno. Isso permite saber quais alunos
+estao matriculados naquela disciplina.
+
+
+15. Por que a classe Aluno possui uma lista de disciplinas?
+
+A classe Aluno possui uma lista de disciplinas para representar a associacao
+entre um aluno e varias disciplinas. Isso permite saber em quais materias o
+objeto Aluno esta matriculado dentro do sistema.
+
+
+16. Como o metodo matricular_aluno ajuda a manter a relacao entre aluno e disciplina?
+
+O metodo matricular_aluno mantem a associacao entre os objetos dos dois lados.
+Ele adiciona o aluno na lista de alunos da disciplina e tambem adiciona a
+disciplina na lista de disciplinas do aluno, evitando duplicidade.
+
+
+17. Como o metodo definir_professor ajuda a manter a relacao entre professor e disciplina?
+
+O metodo definir_professor associa o objeto Professor ao objeto Disciplina.
+Ele guarda o professor na disciplina e tambem adiciona essa disciplina na lista
+de disciplinas do professor.
+
+
+18. O que o metodo remover_dados da classe Aluno faz e quais atributos ele modifica?
+
+O metodo remover_dados desativa o objeto Aluno e remove suas associacoes com
+as disciplinas. Ele altera o atributo ativo para False, remove o aluno das
+listas de alunos das disciplinas e limpa a lista disciplinas do aluno.
+
+
+19. Qual e a responsabilidade da classe SistemaAcademico em relacao as outras classes?
+
+A classe SistemaAcademico organiza e controla os objetos do sistema. Ela guarda
+listas de alunos, professores e disciplinas, realiza cadastros, buscas,
+edicoes, matriculas, listagens e gera os dados dos relatorios.
+
+
+20. Como os conceitos de classe, objeto, heranca, encapsulamento e associacao aparecem no projeto?
+
+Classe aparece nos modelos Pessoa, Aluno, Professor, Disciplina e
+SistemaAcademico. Objeto aparece quando essas classes sao instanciadas no
+sistema. Heranca aparece quando Aluno e Professor herdam de Pessoa.
+Encapsulamento aparece quando cada classe guarda seus proprios atributos e
+metodos. Associacao aparece nas relacoes entre Aluno, Professor e Disciplina.

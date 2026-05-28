@@ -1,0 +1,331 @@
+DOCUMENTACAO DE VERIFICACAO DO ARQUIVO questoes.txt
+
+Esta documentacao mostra se cada pergunta do arquivo questoes.txt ja era
+atendida pelo sistema ou se o sistema precisou ser alterado para cumprir o
+requisito.
+
+Legenda:
+
+- JA CUMPRIA: o sistema ja atendia ao requisito antes da revisao.
+- ALTERADO PARA CUMPRIR: foi necessario modificar codigo ou documentacao.
+- CUMPRE PARCIALMENTE: o sistema possui suporte, mas ainda depende de
+  conferencia manual ou validacao em ambiente real.
+
+
+1. O objetivo do sistema esta claro para os usuarios finais, como secretaria,
+professores e alunos?
+
+Status: JA CUMPRIA.
+
+O sistema ja apresentava uma interface organizada por areas principais:
+alunos, professores, disciplinas, matriculas e relatorios. O painel inicial
+tambem mostrava totais e acesso aos relatorios, ajudando o usuario final a
+entender a finalidade do sistema.
+
+
+2. Quais funcionalidades sao obrigatorias para considerar o sistema pronto:
+cadastro de alunos, professores, disciplinas, matriculas, pesquisa e
+relatorios?
+
+Status: JA CUMPRIA.
+
+O sistema ja possuia cadastro, edicao e listagem de alunos, professores e
+disciplinas. Tambem possuia matriculas, pesquisa de alunos por nome e
+relatorios em JSON e PDF.
+
+
+3. Todos os campos obrigatorios dos formularios estao validados corretamente
+antes de salvar no banco?
+
+Status: ALTERADO PARA CUMPRIR.
+
+Antes da revisao, os formularios tinham validacao HTML com o atributo
+required, mas isso dependia do navegador. O sistema foi alterado em app.py
+para validar tambem no servidor.
+
+Alteracoes feitas:
+
+- Criada a funcao validar_campos_obrigatorios.
+- Criada a funcao campo_obrigatorio.
+- Alunos, professores e disciplinas passaram a verificar campos vazios antes
+  de salvar no banco.
+- O usuario recebe mensagem de alerta quando algum campo obrigatorio nao e
+  preenchido.
+
+
+4. O sistema impede cadastros duplicados de CPF, matricula de aluno, registro
+de professor e codigo de disciplina?
+
+Status: JA CUMPRIA.
+
+O banco ja possuia restricoes UNIQUE para:
+
+- CPF do aluno.
+- Matricula do aluno.
+- CPF do professor.
+- Registro do professor.
+- Codigo da disciplina.
+
+A aplicacao tambem ja tratava erro de duplicidade com mensagens de alerta.
+
+
+5. A pesquisa de alunos por nome funciona com nomes completos, partes do nome
+e diferencas entre letras maiusculas e minusculas?
+
+Status: JA CUMPRIA.
+
+A rota de alunos ja usava pesquisa com LIKE e LOWER, permitindo localizar por
+nome completo, parte do nome e sem diferenciar letras maiusculas de
+minusculas.
+
+
+6. O fluxo de matricula impede que o mesmo aluno seja matriculado duas vezes
+na mesma disciplina?
+
+Status: JA CUMPRIA.
+
+O sistema ja verificava se existia matricula para o mesmo aluno e disciplina.
+O banco tambem ja possuia restricao UNIQUE para impedir duplicidade.
+
+
+7. A remocao de matriculas esta funcionando conforme esperado, mantendo o
+historico no banco quando necessario?
+
+Status: JA CUMPRIA.
+
+A remocao de matriculas ja era logica. Em vez de apagar o registro, o sistema
+marcava a matricula com ativo = 0 e preenchia removido_em. Assim, a matricula
+sumia da interface, mas continuava salva no banco.
+
+
+8. O metodo de remover dados do aluno em Aluno.py esta coerente com a regra de
+negocio definida para o projeto?
+
+Status: ALTERADO PARA CUMPRIR.
+
+Antes da revisao, o metodo remover_dados apagava nome, CPF, matricula e curso
+do aluno. Isso nao era ideal para um sistema academico, porque dados
+academicos devem preservar historico.
+
+Alteracao feita:
+
+- O aluno agora possui o atributo ativo.
+- O metodo remover_dados marca ativo = False.
+- O metodo remove os vinculos com disciplinas.
+- O metodo preserva nome, CPF, matricula e curso.
+
+Com isso, a regra ficou mais coerente com a remocao logica usada nas
+matriculas.
+
+
+9. As telas de cadastro, edicao, listagem e pesquisa apresentam mensagens
+claras de sucesso, erro ou alerta?
+
+Status: JA CUMPRIA.
+
+O sistema ja usava mensagens flash para informar sucesso, alertas de
+duplicidade, registros nao encontrados e erros de banco.
+
+
+10. O layout da interface funciona bem em telas menores, como notebook,
+tablet e celular?
+
+Status: CUMPRE PARCIALMENTE.
+
+O sistema ja possuia CSS responsivo, com ajustes para telas menores e tabelas
+com rolagem horizontal. Mesmo assim, esse requisito depende de validacao
+visual em navegador real, notebook, tablet ou celular.
+
+Nao foi feita alteracao de layout nesta revisao, pois o suporte responsivo ja
+existia.
+
+
+11. Os relatorios em JSON e PDF mostram todos os dados necessarios para
+conferencia academica?
+
+Status: JA CUMPRIA.
+
+Os relatorios ja reuniam dados de alunos, professores, disciplinas e
+matriculas, incluindo status das matriculas removidas ou ativas.
+
+
+12. O banco MySQL pode ser criado corretamente a partir do arquivo schema.sql
+em um ambiente novo?
+
+Status: JA CUMPRIA.
+
+O arquivo schema.sql ja criava o banco sistema_academico, as tabelas,
+relacionamentos, chaves unicas e dados iniciais.
+
+
+13. O modo SQLite local funciona corretamente quando o MySQL nao esta
+disponivel?
+
+Status: JA CUMPRIA.
+
+O arquivo db.py ja tentava conectar ao MySQL e, se o MySQL nao estivesse
+disponivel, usava automaticamente o SQLite local, exceto quando
+MYSQL_REQUIRED estivesse ativado.
+
+
+14. As instrucoes do README e da documentacao permitem que outra pessoa
+instale e execute o projeto sem ajuda do professor?
+
+Status: ALTERADO PARA CUMPRIR.
+
+O README ja explicava criacao do banco, instalacao de dependencias e execucao
+da aplicacao. Porem, faltavam instrucoes mais claras sobre validacoes,
+configuracoes fora do desenvolvimento, testes e homologacao.
+
+Alteracoes feitas:
+
+- README atualizado com configuracoes para uso fora do desenvolvimento.
+- README atualizado com validacoes implementadas.
+- README atualizado com orientacao de testes e homologacao.
+- documentacao.txt atualizado com os ajustes realizados.
+
+
+15. Existem testes manuais documentados para cadastro, edicao, pesquisa,
+matricula, remocao e relatorios?
+
+Status: ALTERADO PARA CUMPRIR.
+
+Antes da revisao, havia mencao geral a testes realizados, mas nao existia um
+roteiro separado e organizado.
+
+Alteracao feita:
+
+- Criado o arquivo testes_manuais.txt.
+
+Esse arquivo documenta testes de:
+
+- Cadastro.
+- Edicao.
+- Pesquisa.
+- Matricula.
+- Remocao logica.
+- Reativacao de matricula.
+- Relatorios JSON e PDF.
+- SQLite local.
+- MySQL.
+- Configuracao fora do desenvolvimento.
+
+
+16. O sistema foi testado com dados validos, dados incompletos, dados
+duplicados e dados digitados incorretamente?
+
+Status: ALTERADO PARA CUMPRIR.
+
+O sistema ja tinha protecoes para duplicidade e algumas validacoes no
+navegador, mas faltava documentar os cenarios de teste com dados incompletos
+e incorretos.
+
+Alteracoes feitas:
+
+- testes_manuais.txt passou a incluir testes com dados validos.
+- testes_manuais.txt passou a incluir testes com dados incompletos.
+- testes_manuais.txt passou a incluir testes com dados duplicados.
+- testes_manuais.txt passou a incluir testes com dados incorretos, como carga
+  horaria invalida.
+- app.py passou a validar esses casos no servidor.
+
+
+17. As mensagens, nomes de campos e textos das telas estao padronizados em
+portugues e sem ambiguidades?
+
+Status: JA CUMPRIA.
+
+As telas e mensagens ja estavam em portugues, com termos simples como Alunos,
+Professores, Disciplinas, Matriculas, Cadastrar, Editar, Remover e Relatorios.
+
+Observacao: o projeto usa varios textos sem acento, seguindo o padrao ja
+presente nos arquivos.
+
+
+18. O projeto esta protegido contra usos inadequados basicos, como envio de
+formularios vazios ou valores invalidos?
+
+Status: ALTERADO PARA CUMPRIR.
+
+Antes da revisao, parte da protecao dependia do navegador. Isso nao era
+suficiente, porque um formulario poderia ser enviado manualmente sem passar
+pelo HTML.
+
+Alteracoes feitas em app.py:
+
+- Validacao de campos vazios no servidor.
+- Validacao de carga horaria como numero inteiro positivo.
+- Validacao de aluno existente antes de matricular.
+- Validacao de disciplina existente antes de matricular.
+- Validacao de professor existente quando informado em disciplina.
+
+
+19. O sistema possui configuracoes adequadas para uso fora do ambiente de
+desenvolvimento, como chave secreta e modo debug desativado?
+
+Status: ALTERADO PARA CUMPRIR.
+
+Antes da revisao, o arquivo app.py iniciava o Flask com debug=True. Isso nao e
+adequado fora do desenvolvimento.
+
+Alteracoes feitas:
+
+- Criada a funcao debug_enabled.
+- O debug agora fica desligado por padrao.
+- O debug so liga se FLASK_DEBUG for configurado com 1, true, yes ou on.
+- O README passou a orientar o uso de FLASK_SECRET_KEY e FLASK_DEBUG=0.
+
+
+20. A equipe definiu quem ira aprovar a homologacao final e quais criterios
+precisam estar atendidos para liberar o uso do sistema?
+
+Status: ALTERADO PARA CUMPRIR.
+
+Antes da revisao, esse criterio nao estava documentado de forma objetiva.
+
+Alteracoes feitas:
+
+- README passou a listar criterios minimos de homologacao.
+- testes_manuais.txt passou a indicar validacoes finais.
+- A documentacao sugere como responsaveis pela aprovacao:
+  secretaria academica, professor orientador e equipe desenvolvedora.
+
+
+RESUMO DAS PERGUNTAS QUE EXIGIRAM ALTERACAO NO SISTEMA
+
+As perguntas que levaram a alteracoes no codigo ou na documentacao foram:
+
+- Pergunta 3: validacao de campos obrigatorios no servidor.
+- Pergunta 8: ajuste do metodo remover_dados em Aluno.py.
+- Pergunta 14: melhoria do README e da documentacao.
+- Pergunta 15: criacao de testes_manuais.txt.
+- Pergunta 16: documentacao de testes com dados validos, incompletos,
+  duplicados e incorretos.
+- Pergunta 18: protecao contra formularios vazios, IDs invalidos e valores
+  invalidos.
+- Pergunta 19: debug desligado por padrao e orientacao de chave secreta.
+- Pergunta 20: definicao de criterios e responsaveis sugeridos para
+  homologacao.
+
+
+RESUMO DAS PERGUNTAS QUE JA ERAM ATENDIDAS
+
+As perguntas que o sistema ja cumpria antes da revisao foram:
+
+- Pergunta 1: objetivo claro na interface.
+- Pergunta 2: funcionalidades principais implementadas.
+- Pergunta 4: bloqueio de duplicidades.
+- Pergunta 5: pesquisa de alunos por nome.
+- Pergunta 6: bloqueio de matricula duplicada.
+- Pergunta 7: remocao logica de matriculas.
+- Pergunta 9: mensagens de sucesso, erro e alerta.
+- Pergunta 11: relatorios JSON e PDF.
+- Pergunta 12: criacao do banco MySQL pelo schema.sql.
+- Pergunta 13: funcionamento com SQLite local.
+- Pergunta 17: textos em portugues.
+
+
+PONTO QUE DEPENDE DE CONFERENCIA MANUAL
+
+- Pergunta 10: o layout possui responsividade no CSS, mas deve ser conferido
+  visualmente em telas menores para homologacao final.

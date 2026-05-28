@@ -1,0 +1,62 @@
+CHECKLIST DE ATENDIMENTO DO ARQUIVO questoes.txt
+
+1. Objetivo claro para usuarios finais: ATENDE.
+O painel e as telas separam alunos, professores, disciplinas, matriculas e relatorios.
+
+2. Funcionalidades obrigatorias: ATENDE.
+Ha cadastro, edicao, listagem, pesquisa de alunos, matriculas e relatorios JSON/PDF.
+
+3. Campos obrigatorios validados antes de salvar: ATENDE APOS AJUSTE.
+Foram adicionadas validacoes no servidor para campos vazios e carga horaria invalida.
+
+4. Duplicidade de CPF, matricula, registro e codigo: ATENDE.
+O banco possui restricoes UNIQUE e a interface mostra mensagens de alerta.
+
+5. Pesquisa de alunos por nome: ATENDE.
+A busca usa LIKE com LOWER, funcionando com nome completo, parte do nome e diferenca de maiusculas/minusculas.
+
+6. Matricula duplicada na mesma disciplina: ATENDE.
+A tabela possui UNIQUE para aluno/disciplina e a rota tambem verifica antes de salvar.
+
+7. Remocao de matriculas mantendo historico: ATENDE.
+A remocao marca ativo = 0 e preenche removido_em, sem apagar o registro.
+
+8. Metodo remover_dados em Aluno.py: ATENDE APOS AJUSTE.
+O metodo agora desativa o aluno e remove vinculos com disciplinas sem apagar nome, CPF, matricula e curso.
+
+9. Mensagens claras nas telas: ATENDE.
+As rotas usam flash para sucesso, erro e alerta.
+
+10. Layout em telas menores: ATENDE PARCIALMENTE.
+O CSS possui responsividade para notebook/tablet/celular, com tabelas rolando horizontalmente.
+Ainda e recomendavel validar visualmente em navegadores reais.
+
+11. Relatorios JSON e PDF: ATENDE.
+Incluem alunos, professores, disciplinas, matriculas, banco usado e status das matriculas.
+
+12. Banco MySQL via schema.sql: ATENDE.
+O arquivo cria banco, tabelas, chaves unicas, relacionamentos e dados iniciais.
+
+13. SQLite local sem MySQL: ATENDE.
+db.py alterna automaticamente para SQLite quando MySQL nao esta disponivel.
+
+14. README/documentacao para instalar e executar: ATENDE APOS AJUSTE.
+O README foi complementado com validacoes, producao, testes e homologacao.
+
+15. Testes manuais documentados: ATENDE APOS AJUSTE.
+Foi criado o arquivo testes_manuais.txt.
+
+16. Testes com dados validos, incompletos, duplicados e incorretos: ATENDE APOS AJUSTE.
+Os cenarios foram documentados em testes_manuais.txt.
+
+17. Textos em portugues e sem ambiguidades: ATENDE.
+As telas e mensagens estao em portugues simples. O projeto usa texto sem acentos em varios pontos por padrao do material existente.
+
+18. Protecao contra uso inadequado basico: ATENDE APOS AJUSTE.
+O servidor valida formulario vazio, IDs inexistentes e carga horaria invalida.
+
+19. Configuracoes fora do desenvolvimento: ATENDE APOS AJUSTE.
+O debug agora fica desligado por padrao e so liga com FLASK_DEBUG=1. A chave secreta pode ser definida por FLASK_SECRET_KEY.
+
+20. Aprovacao de homologacao final: ATENDE APOS AJUSTE.
+O README e testes_manuais.txt indicam criterios e responsaveis sugeridos para homologacao.
